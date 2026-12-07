@@ -1,2 +1,5 @@
-# invoice-load-check
-Check a truck load box by box against its invoices before dispatch: shortages, wrong batches, damage and a release/hold verdict. Vanilla JS, EN/PT/FR.
+# Invoice Load Check
+
+Check a truck load box by box against its invoices before it leaves the dock.
+
+Work in progress.

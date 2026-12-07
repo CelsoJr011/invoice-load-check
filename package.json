@@ -1,0 +1,12 @@
+{
+  "name": "invoice-load-check",
+  "version": "1.0.0",
+  "description": "Check a truck load box by box against its invoices before dispatch: shortages, overages, swapped batches and damage",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "author": "Celso de Azevedo Rodrigues Junior",
+  "license": "MIT"
+}
