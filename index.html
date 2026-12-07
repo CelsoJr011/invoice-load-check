@@ -3,10 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Invoice Load Check</title>
+  <title>Invoice Load Check — truck load vs. invoices</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Invoice Load Check</h1>
-  <p>Work in progress: a tool to check a truck load against its invoices before dispatch.</p>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Invoice Load Check</h1>
+      <p class="subtitle" data-i18n="header.subtitle">Check every box on the truck against its invoice before it leaves the dock</p>
+    </div>
+    <div class="topbar-actions">
+      <label class="blind-toggle" data-i18n-title="header.blindHint" title="Hides expected quantities until the invoice is closed">
+        <input id="blind-mode" type="checkbox">
+        <span data-i18n="header.blind">Blind count</span>
+      </label>
+      <button id="reset-data" class="btn btn-ghost" type="button" data-i18n="header.reset">Reset sample data</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2 class="section-title" data-i18n="loads.title">Today's loads</h2>
+      <div id="load-list" class="load-list"></div>
+    </section>
+
+    <section class="panel load-panel">
+      <div id="load-header" class="load-header"></div>
+      <div id="verdict" class="verdict" aria-live="polite"></div>
+      <div id="stats" class="stats"></div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="scan.title">Scan a box</h2>
+      <p class="hint" data-i18n="scan.hint">Type what is on the box label. Each line you register is one scan, and scans of the same item add up.</p>
+
+      <form id="scan-form" class="scan-form" autocomplete="off" novalidate>
+        <label class="field-invoice">
+          <span data-i18n="scan.invoice">Invoice</span>
+          <select id="scan-invoice"></select>
+        </label>
+        <label>
+          <span data-i18n="scan.sku">SKU</span>
+          <input id="scan-sku" list="sku-options" placeholder="DIP-500">
+          <datalist id="sku-options"></datalist>
+        </label>
+        <label>
+          <span data-i18n="scan.batch">Batch</span>
+          <input id="scan-batch" placeholder="L25A042">
+        </label>
+        <label class="field-qty">
+          <span data-i18n="scan.qty">Units</span>
+          <input id="scan-qty" type="number" min="1" step="1" value="1">
+        </label>
+        <label class="check">
+          <input id="scan-damaged" type="checkbox">
+          <span data-i18n="scan.damaged">Damaged packaging</span>
+        </label>
+        <div class="scan-actions">
+          <button class="btn" type="submit" data-i18n="scan.submit">Register</button>
+          <button id="undo-scan" class="btn btn-secondary" type="button" data-i18n="scan.undo">Undo last scan</button>
+        </div>
+      </form>
+      <p id="scan-message" class="message" role="status"></p>
+    </section>
+
+    <section id="invoices" class="invoices"></section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="report.title">Divergence report</h2>
+          <p class="hint" data-i18n="report.hint">Plain text, ready to paste in a message to the shipping supervisor.</p>
+        </div>
+        <div>
+          <button id="copy-report" class="btn btn-secondary" type="button" data-i18n="report.copy">Copy report</button>
+          <span id="copy-status" class="copy-status" role="status"></span>
+        </div>
+      </div>
+      <pre id="report" class="report"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="footer.text">Fictional data, built for study. Made by</span> <a href="https://github.com/CelsoJr011">Celso Junior</a>.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
